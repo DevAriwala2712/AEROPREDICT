@@ -713,3 +713,162 @@ html[data-theme="light"] .theme-toggle-fab {
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
+
+.aeropredict-mobile-menu-toggle,
+.aeropredict-mobile-menu-backdrop {
+  display: none;
+}
+
+@media (max-width: 960px) {
+  body {
+    height: auto;
+    min-height: 100vh;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  body.overflow-hidden {
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+  }
+
+  body[data-mobile-menu-open] {
+    overflow: hidden !important;
+  }
+
+  aside.aeropredict-mobile-nav {
+    display: flex !important;
+    position: fixed !important;
+    inset: 0 auto 0 0 !important;
+    width: min(18rem, 86vw) !important;
+    height: 100dvh !important;
+    max-height: 100vh;
+    padding-top: 1rem !important;
+    transform: translateX(-105%);
+    transition: transform 220ms ease;
+    z-index: 81 !important;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  aside.aeropredict-mobile-nav.is-open {
+    transform: translateX(0);
+  }
+
+  .aeropredict-mobile-menu-backdrop.is-visible {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    border: 0;
+    background: rgba(2, 6, 23, 0.66);
+    backdrop-filter: blur(2px);
+  }
+
+  .aeropredict-mobile-menu-toggle {
+    display: inline-flex;
+    position: fixed;
+    top: 0.7rem;
+    left: 0.75rem;
+    z-index: 90;
+    width: 2.7rem;
+    height: 2.7rem;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    border-radius: 0.65rem;
+    background: rgba(15, 23, 42, 0.94);
+    color: #f8fafc;
+    box-shadow: 0 8px 24px rgba(2, 6, 23, 0.25);
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  .aeropredict-mobile-menu-toggle:hover {
+    transform: none;
+  }
+
+  html[data-theme="light"] .aeropredict-mobile-menu-toggle {
+    background: rgba(255, 255, 255, 0.96);
+    color: #0f172a;
+  }
+
+  .aeropredict-mobile-header {
+    padding-left: 4.25rem !important;
+  }
+
+  main,
+  main.ml-64,
+  main[class~="md:ml-64"] {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0;
+    height: auto !important;
+    min-height: calc(100vh - 4rem);
+    margin-left: 0 !important;
+    overflow-x: hidden;
+    overflow-y: visible !important;
+  }
+
+  main > .p-8,
+  main > .px-8,
+  main > .py-8 {
+    padding: 1rem;
+  }
+
+  main .p-8,
+  main .px-8 {
+    padding: 1rem;
+  }
+
+  main h1.text-4xl {
+    font-size: clamp(1.8rem, 8vw, 2.5rem);
+    line-height: 1.08;
+  }
+
+  main h1.text-3xl {
+    font-size: clamp(1.5rem, 6vw, 2rem);
+    line-height: 1.15;
+  }
+
+  main img,
+  main canvas {
+    max-width: 100%;
+  }
+
+  .theme-toggle-fab {
+    right: 0.75rem;
+    bottom: 0.75rem;
+    padding: 0.6rem 0.75rem;
+  }
+}
+
+@media (max-width: 600px) {
+  main [class*="grid-cols-"] {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  main table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  main input,
+  main select,
+  main textarea {
+    max-width: 100%;
+  }
+
+  .aeropredict-mobile-header {
+    padding-right: 0.75rem !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  aside.aeropredict-mobile-nav {
+    transition: none;
+  }
+}

@@ -1066,8 +1066,70 @@
     });
   }
 
+  function initMobileNavigation() {
+    const sidebar = document.querySelector("aside");
+    if (!sidebar || document.getElementById("aeropredict-mobile-menu-toggle")) return;
+
+    sidebar.classList.add("aeropredict-mobile-nav");
+    sidebar.id = sidebar.id || "aeropredict-sidebar";
+
+    const topBar = document.querySelector("header") || document.querySelector("nav.fixed");
+    if (topBar) topBar.classList.add("aeropredict-mobile-header");
+
+    const backdrop = document.createElement("button");
+    backdrop.type = "button";
+    backdrop.id = "aeropredict-mobile-menu-backdrop";
+    backdrop.className = "aeropredict-mobile-menu-backdrop";
+    backdrop.setAttribute("aria-label", "Close navigation menu");
+
+    const toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.id = "aeropredict-mobile-menu-toggle";
+    toggle.className = "aeropredict-mobile-menu-toggle";
+    toggle.setAttribute("aria-label", "Open navigation menu");
+    toggle.setAttribute("aria-controls", sidebar.id);
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.innerHTML = '<span class="material-symbols-outlined" aria-hidden="true">menu</span>';
+    sidebar.inert = window.innerWidth <= 960;
+
+    function closeMenu() {
+      sidebar.classList.remove("is-open");
+      sidebar.inert = window.innerWidth <= 960;
+      backdrop.classList.remove("is-visible");
+      document.body.removeAttribute("data-mobile-menu-open");
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.setAttribute("aria-label", "Open navigation menu");
+    }
+
+    function toggleMenu() {
+      const isOpen = sidebar.classList.toggle("is-open");
+      sidebar.inert = !isOpen && window.innerWidth <= 960;
+      backdrop.classList.toggle("is-visible", isOpen);
+      document.body.toggleAttribute("data-mobile-menu-open", isOpen);
+      toggle.setAttribute("aria-expanded", String(isOpen));
+      toggle.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
+    }
+
+    toggle.addEventListener("click", toggleMenu);
+    backdrop.addEventListener("click", closeMenu);
+    sidebar.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeMenu));
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") closeMenu();
+    });
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 960) {
+        closeMenu();
+      } else if (!sidebar.classList.contains("is-open")) {
+        sidebar.inert = true;
+      }
+    });
+
+    document.body.append(backdrop, toggle);
+  }
+
   function initUiFeatures() {
     ensureUiFeatureStyles();
+    initMobileNavigation();
     ensureSettingsModal();
     ensureNotificationsPanel();
     applyUiSettings();
